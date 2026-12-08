@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Treat Box Hamper Studio | Curated Gift Hampers</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --card: #ffffff;
+      --primary: #b48228;
+      --primary-dark: #8e6318;
+      --text: #2c241b;
+      --muted: #6e6254;
+      --border: #e6dccb;
+      --soft-gold: #f8f1e3;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #241c14 0%, #3a2c1e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(180, 130, 40, 0.25);
+      border: 1px solid var(--primary);
+      color: #f4d590;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #f8dfa3;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #e0d6c5;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      color: var(--text);
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    /* Catalog Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .hamper-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hamper-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .hamper-info {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hamper-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--soft-gold);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    .hamper-info h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .hamper-info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #f2ece1;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .btn-order-sm {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Builder Box */
+    .builder-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .step-label {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      display: block;
+      color: var(--text);
+    }
+
+    .step-label:first-child {
+      margin-top: 0;
+    }
+
+    /* Packaging Options */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pkg-option {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .pkg-option.active {
+      border-color: var(--primary);
+      background: var(--soft-gold);
+      color: var(--primary-dark);
+    }
+
+    /* Budget Slider */
+    .budget-box {
+      background: #fcf9f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .budget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .budget-display {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .bulk-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .bulk-check input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Items Grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .item-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .item-check.selected {
+      border-color: var(--primary);
+      background: var(--soft-gold);
+    }
+
+    .item-check input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Inputs */
+    .text-input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .text-input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Submit Button */
+    .btn-whatsapp-main {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #1ebe5d;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-badge">Curated Gifts & Treats</div>
+    <h1>The Treat Box Hamper Studio</h1>
+    <p>Customised Gift Hampers for Birthdays, Anniversaries & Festive Occasions</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Ready Hampers Catalog -->
+    <h2 class="section-title">Popular Ready Hampers / রেডিমেড হ্যাম্পার</h2>
+    <div class="catalog-grid">
+
+      <div class="hamper-card">
+        <img src="https://i.ibb.co/v4x0X0B/snack-hamper-1.jpg" alt="Snack & Crunch Tray" onerror="this.src='https://placehold.co/400x250/f8f1e3/8e6318?text=Snack+%26+Treat+Hamper'">
+        <div class="hamper-info">
+          <div>
+            <span class="hamper-tag">Best Seller</span>
+            <h3>Snack & Crunch Tray</h3>
+            <p>Assorted Chips, Kurkure, Chocolates & Cookies wrapped in golden net with satin bow.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">₹599</span>
+            <button class="btn-order-sm" onclick="orderReadyHamper('Snack & Crunch Tray', '₹599')">Order on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hamper-card">
+        <img src="https://i.ibb.co/0jZ2Z2Z/choco-hamper-2.jpg" alt="Chocolate & Dry Fruit Box" onerror="this.src='https://placehold.co/400x250/f8f1e3/8e6318?text=Chocolate+%26+Dry+Fruit+Box'">
+        <div class="hamper-info">
+          <div>
+            <span class="hamper-tag">Birthday Special</span>
+            <h3>Choco & Dry Fruit Box</h3>
+            <p>Premium chocolates, roasted almonds, cashews & festive greeting card in an open gift box.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">₹899</span>
+            <button class="btn-order-sm" onclick="orderReadyHamper('Choco & Dry Fruit Box', '₹899')">Order on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hamper-card">
+        <img src="https://i.ibb.co/3y3y3y3/luxury-basket-3.jpg" alt="Royal Tea & Gourmet Basket" onerror="this.src='https://placehold.co/400x250/f8f1e3/8e6318?text=Royal+Gourmet+Basket'">
+        <div class="hamper-info">
+          <div>
+            <span class="hamper-tag">Luxury Gift</span>
+            <h3>Royal Tea & Gourmet Basket</h3>
+            <p>Whole-leaf specialty tea, gourmet cookies, chocolates, dry fruits & juice in a decorative basket.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">₹1,199</span>
+            <button class="btn-order-sm" onclick="orderReadyHamper('Royal Tea & Gourmet Basket', '₹1,199')">Order on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Custom Hamper Builder -->
+    <h2 class="section-title">Build Your Own Hamper / নিজের পছন্দমতো বানান</h2>
+    <div class="builder-card">
+
+      <!-- Step 1 -->
+      <span class="step-label">1. Choose Packaging / প্যাকেজিং বেছে নিন:</span>
+      <div class="pkg-grid" id="pkgGroup">
+        <div class="pkg-option active" onclick="selectPkg(this, 'Decorative Tray + Golden Net')">🎁 Tray + Golden Net</div>
+        <div class="pkg-option" onclick="selectPkg(this, 'Open Gift Box + Ribbon')">🎀 Open Box + Bow</div>
+        <div class="pkg-option" onclick="selectPkg(this, 'Woven Gift Basket')">🧺 Woven Basket</div>
+      </div>
+
+      <!-- Step 2 -->
+      <span class="step-label">2. Select Your Budget / বাজেট:</span>
+      <div class="budget-box">
+        <div class="budget-header">
+          <span>Estimated Budget:</span>
+          <span class="budget-display" id="budgetText">₹1,500</span>
+        </div>
+        <input type="range" id="budgetSlider" min="300" max="5000" step="100" value="1500" oninput="updateBudget()" />
+        <div class="range-labels">
+          <span>₹300 (Min)</span>
+          <span>₹2,500</span>
+          <span>₹5,000 (Max)</span>
+        </div>
+
+        <label class="bulk-check">
+          <input type="checkbox" id="bulkOrderCheck" onchange="updateBudget()" />
+          <span><strong>₹5,000+ Luxury / Wedding / Bulk Order</strong><br><small>(৫,০০০ টাকার বেশি বাজেট বা বাল্ক অর্ডার)</small></span>
+        </label>
+      </div>
+
+      <!-- Step 3 -->
+      <span class="step-label">3. Choose Items Inside / ভেতরের আইটেম বেছে নিন:</span>
+      <div class="items-grid">
+        <label class="item-check" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Chips & Kurkure" /> 🍟 Chips & Kurkure
+        </label>
+        <label class="item-check selected" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Chocolates" checked /> 🍫 Chocolates
+        </label>
+        <label class="item-check selected" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Dry Fruits" checked /> 🥜 Dry Fruits
+        </label>
+        <label class="item-check" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Cookies & Biscuits" /> 🍪 Cookies & Biscuits
+        </label>
+        <label class="item-check" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Coffee & Cake" /> ☕ Coffee & Cake
+        </label>
+        <label class="item-check" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Juices / Drinks" /> 🧃 Juices / Drinks
+        </label>
+        <label class="item-check" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Specialty Whole-Leaf Tea" /> 🍵 Specialty Tea
+        </label>
+        <label class="item-check" onclick="toggleItemStyle(this)">
+          <input type="checkbox" name="hamperItem" value="Custom Greeting Card" /> 💌 Greeting Card
+        </label>
+      </div>
+
+      <!-- Step 4 -->
+      <span class="step-label">4. Occasion & Card Note / উপলক্ষ:</span>
+      <input type="text" id="occasionInput" class="text-input" placeholder="e.g., Birthday, Anniversary, Party, Corporate Gift" />
+
+      <!-- Step 5 -->
+      <span class="step-label">5. Delivery Mode / ডেলিভারি অপশন:</span>
+      <select id="deliverySelect">
+        <option value="Home Delivery">🚚 Home Delivery</option>
+        <option value="Self Pickup">🛍️ Self Pickup</option>
+      </select>
+
+      <button class="btn-whatsapp-main" onclick="sendCustomOrder()">
+        📲 Send Custom Order on WhatsApp
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Direct Chat Floating Button -->
+  <a class="float-wa" href="https://wa.me/917551020454?text=Hello%20The%20Treat%20Box%20Hamper%20Studio!%20I%20want%20to%20enquire%20about%20a%20gift%20hamper." target="_blank">
+    💬 Chat on WhatsApp
+  </a>
+
+  <script>
+    // FIXED WHATSAPP NUMBER (LOCKED)
+    const FIXED_WHATSAPP_NUMBER = "917551020454";
+    let selectedPackaging = "Decorative Tray + Golden Net";
+
+    function selectPkg(el, pkgName) {
+      document.querySelectorAll(".pkg-option").forEach(opt => opt.classList.remove("active"));
+      el.classList.add("active");
+      selectedPackaging = pkgName;
+    }
+
+    function updateBudget() {
+      const slider = document.getElementById("budgetSlider");
+      const bulkCheck = document.getElementById("bulkOrderCheck");
+      const display = document.getElementById("budgetText");
+
+      if (bulkCheck.checked) {
+        slider.disabled = true;
+        display.innerText = "₹5,000+ (Bulk/Luxury)";
+      } else {
+        slider.disabled = false;
+        display.innerText = "₹" + Number(slider.value).toLocaleString("en-IN");
+      }
+    }
+
+    function toggleItemStyle(labelEl) {
+      const checkbox = labelEl.querySelector("input");
+      setTimeout(() => {
+        if (checkbox.checked) {
+          labelEl.classList.add("selected");
+        } else {
+          labelEl.classList.remove("selected");
+        }
+      }, 10);
+    }
+
+    function orderReadyHamper(name, price) {
+      const msg =
+        `Hello *The Treat Box Hamper Studio*! 🎁\n` +
+        `I want to order this Ready Hamper:\n\n` +
+        `• *Hamper:* ${name}\n` +
+        `• *Price:* ${price}\n\n` +
+        `Please share availability and delivery details.`;
+
+      const url = `https://wa.me/${FIXED_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function sendCustomOrder() {
+      const budget = document.getElementById("budgetText").innerText;
+      const occasion = document.getElementById("occasionInput").value.trim() || "Not specified";
+      const delivery = document.getElementById("deliverySelect").value;
+
+      const checkedItems = [];
+      document.querySelectorAll('input[name="hamperItem"]:checked').forEach(cb => {
+        checkedItems.push(cb.value);
+      });
+
+      const itemsList = checkedItems.length > 0 ? checkedItems.join(", ") : "Studio Choice";
